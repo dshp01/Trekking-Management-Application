@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>All Bookings</h2>
+<br>
+
+<div class="panel">
+<table class="table table-striped">
+    <thead>
+        <tr><th>#</th><th>Trekker</th><th>Expedition</th><th>Heads</th><th>From</th><th>To</th><th>State</th><th>Booked On</th></tr>
+    </thead>
+    <tbody>
+    {% for r in all_res %}
+        <tr>
+            <td>{{ r.res_id }}</td>
+            <td>{{ r.member.full_name }}</td>
+            <td>{{ r.trek.title }}</td>
+            <td>{{ r.head_count }}</td>
+            <td>{{ r.from_date }}</td>
+            <td>{{ r.to_date }}</td>
+            <td>{{ r.state }}</td>
+            <td>{{ r.created_on.strftime('%d-%m-%Y') }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

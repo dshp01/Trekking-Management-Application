@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>Join - {{ trek.title }}</h2>
+<br>
+
+<div class="panel">
+    <p class="mb-1"><b>Place:</b> {{ trek.place }}</p>
+    <p class="mb-1"><b>Level:</b> {{ trek.level }}</p>
+    <p class="mb-1"><b>Days:</b> {{ trek.num_days }}</p>
+    <p class="mb-1"><b>Cost per person:</b> Rs {{ trek.cost }}</p>
+    <p class="mb-1"><b>Seats left:</b> {{ trek.seats }}</p>
+    <p class="mb-3 text-muted">{{ trek.from_date }} to {{ trek.to_date }}</p>
+    <hr>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Number of people</label>
+            <input type="number" name="head_count" class="form-control" value="1" min="1" required>
+        </div>
+        <button class="btn btn-primary">Confirm Join</button>
+        <a href="{{ url_for('trekker_bp.explore') }}" class="btn btn-secondary">Back</a>
+    </form>
+</div>
+
+{% endblock %}

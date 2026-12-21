@@ -1,0 +1,90 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eef1f6;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.app-wrap {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* left sidebar */
+.side-panel {
+    width: 230px;
+    background: #2b2d6b;
+    color: #fff;
+    padding: 20px 0;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-weight: bold;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #44468a;
+}
+
+.who {
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 14px;
+    color: #cfd0f0;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li a {
+    display: block;
+    padding: 12px 25px;
+    color: #dcdcf5;
+    text-decoration: none;
+}
+
+.menu li a:hover {
+    background: #3a3c85;
+    color: #fff;
+}
+
+/* main content on the right */
+.main-area {
+    flex-grow: 1;
+    padding: 30px 40px;
+}
+
+.panel {
+    background: #fff;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.count-card {
+    background: #fff;
+    border-left: 5px solid #2b2d6b;
+    border-radius: 6px;
+    padding: 18px;
+    text-align: center;
+}
+
+.count-card .big {
+    font-size: 34px;
+    font-weight: bold;
+    color: #2b2d6b;
+}
+
+.center-box {
+    max-width: 430px;
+    margin: 60px auto;
+}

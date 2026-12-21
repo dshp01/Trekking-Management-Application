@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>My Trips</h2>
+<br>
+
+<div class="panel">
+{% if trips %}
+<table class="table align-middle">
+    <thead>
+        <tr><th>Expedition</th><th>Heads</th><th>From</th><th>To</th><th>State</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+    {% for r in trips %}
+        <tr>
+            <td>{{ r.trek.title }}</td>
+            <td>{{ r.head_count }}</td>
+            <td>{{ r.from_date }}</td>
+            <td>{{ r.to_date }}</td>
+            <td>{{ r.state }}</td>
+            <td>
+                {% if r.state != 'dropped' and r.state != 'done' %}
+                    <a href="{{ url_for('trekker_bp.drop', rid=r.res_id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Drop this booking?')">Drop</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted mb-0">You have not joined any expedition yet.</p>
+{% endif %}
+</div>
+
+{% endblock %}

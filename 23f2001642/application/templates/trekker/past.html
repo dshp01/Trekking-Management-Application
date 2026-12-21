@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>Past Treks</h2>
+<p class="text-muted">Expeditions you have already completed.</p>
+
+<div class="panel">
+{% if trips %}
+<table class="table">
+    <thead>
+        <tr><th>Expedition</th><th>Place</th><th>Heads</th><th>From</th><th>To</th><th>State</th></tr>
+    </thead>
+    <tbody>
+    {% for r in trips %}
+        <tr>
+            <td>{{ r.trek.title }}</td>
+            <td>{{ r.trek.place }}</td>
+            <td>{{ r.head_count }}</td>
+            <td>{{ r.from_date }}</td>
+            <td>{{ r.to_date }}</td>
+            <td>{{ r.state }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted mb-0">No completed treks yet.</p>
+{% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>Stats</h2>
+<br>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel">
+            <h5>Bookings by State</h5>
+            <canvas id="stateChart"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel">
+            <h5>Expeditions by Difficulty</h5>
+            <canvas id="levelChart"></canvas>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('stateChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Waiting', 'Confirmed', 'Done', 'Dropped'],
+        datasets: [{
+            label: 'Bookings',
+            data: [{{ waiting }}, {{ confirmed }}, {{ done }}, {{ dropped }}],
+            backgroundColor: ['#f0ad4e', '#5b9bd5', '#5cb85c', '#d9534f']
+        }]
+    }
+});
+
+new Chart(document.getElementById('levelChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Easy', 'Moderate', 'Hard'],
+        datasets: [{
+            data: [{{ easy }}, {{ moderate }}, {{ hard }}],
+            backgroundColor: ['#5cb85c', '#f0ad4e', '#d9534f']
+        }]
+    }
+});
+</script>
+{% endblock %}

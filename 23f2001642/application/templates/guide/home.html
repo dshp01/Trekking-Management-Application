@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>My Expeditions</h2>
+<p>Total people booked across your expeditions: <b>{{ people }}</b></p>
+<br>
+
+<div class="panel">
+{% if my_treks %}
+<table class="table align-middle">
+    <thead>
+        <tr><th>Title</th><th>Place</th><th>Seats Left</th><th>Open?</th><th>Progress</th><th>Bookings</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for t in my_treks %}
+        <tr>
+            <td>{{ t.title }}</td>
+            <td>{{ t.place }}</td>
+            <td>{{ t.seats }}</td>
+            <td>{{ "Yes" if t.is_open else "No" }}</td>
+            <td>{{ t.progress|capitalize }}</td>
+            <td>{{ t.reservations|length }}</td>
+            <td>
+                <a href="{{ url_for('guide_bp.manage', tid=t.trek_id) }}" class="btn btn-sm btn-warning">Update</a>
+                <a href="{{ url_for('guide_bp.reservations', tid=t.trek_id) }}" class="btn btn-sm btn-primary">Bookings</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted mb-0">No expeditions assigned to you yet.</p>
+{% endif %}
+</div>
+
+{% endblock %}

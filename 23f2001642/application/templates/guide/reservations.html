@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>Bookings for {{ trek.title }}</h2>
+<a href="{{ url_for('guide_bp.home') }}" class="btn btn-secondary mb-3">Back</a>
+
+<div class="panel">
+{% if res_list %}
+<table class="table align-middle">
+    <thead>
+        <tr><th>#</th><th>Trekker</th><th>Heads</th><th>State</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+    {% for r in res_list %}
+        <tr>
+            <td>{{ r.res_id }}</td>
+            <td>{{ r.member.full_name }}</td>
+            <td>{{ r.head_count }}</td>
+            <td>{{ r.state }}</td>
+            <td>
+                {% if r.state == 'waiting' %}
+                    <a href="{{ url_for('guide_bp.confirm', rid=r.res_id) }}" class="btn btn-sm btn-success">Confirm</a>
+                {% elif r.state == 'confirmed' %}
+                    <a href="{{ url_for('guide_bp.finish', rid=r.res_id) }}" class="btn btn-sm btn-primary">Mark Done</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted mb-0">No bookings yet.</p>
+{% endif %}
+</div>
+
+{% endblock %}

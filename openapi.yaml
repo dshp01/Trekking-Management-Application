@@ -1,0 +1,226 @@
+openapi: 3.0.3
+info:
+  title: Trek Portal API Specification
+  description: API definition for the MAD-1 Trekking Management Web Application. Documents authentication, admin, guide, and trekker endpoints.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:5000
+    description: Local development server
+paths:
+  /signin:
+    post:
+      summary: Sign in a member
+      description: Authenticates a member (Admin, Guide, or Trekker) and starts a session.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: Username/Login ID of the user.
+                password:
+                  type: string
+                  description: Password of the user.
+              required:
+                - username
+                - password
+      responses:
+        '302':
+          description: Successful authentication redirecting to user dashboard.
+        '401':
+          description: Unauthorized login credentials.
+
+  /signup:
+    post:
+      summary: Sign up a new member
+      description: Registers a new Guide or Trekker. Guides will require admin approval.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                full_name:
+                  type: string
+                phone:
+                  type: string
+                role:
+                  type: string
+                  enum: [trekker, guide]
+              required:
+                - username
+                - password
+                - full_name
+                - phone
+                - role
+      responses:
+        '302':
+          description: Registration successful, redirects to sign in page.
+
+  /signout:
+    get:
+      summary: Sign out the current user
+      responses:
+        '302':
+          description: Redirects to welcome page.
+
+  /admin/overview:
+    get:
+      summary: Admin Dashboard Overview
+      description: Returns admin statistics and pending guide approval requests. Requires admin privileges.
+      responses:
+        '200':
+          description: Rendered admin dashboard HTML page.
+
+  /admin/expedition/new:
+    post:
+      summary: Create a new expedition
+      description: Allows administrators to create new trekking expeditions.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                place:
+                  type: string
+                level:
+                  type: string
+                  enum: [Easy, Moderate, Hard]
+                num_days:
+                  type: integer
+                seats:
+                  type: integer
+                cost:
+                  type: number
+                from_date:
+                  type: string
+                  format: date
+                to_date:
+                  type: string
+                  format: date
+                notes:
+                  type: string
+              required:
+                - title
+                - place
+                - level
+                - num_days
+                - seats
+                - cost
+                - from_date
+                - to_date
+      responses:
+        '302':
+          description: Redirects to expeditions list after creation.
+
+  /admin/expedition/{tid}/remove:
+    get:
+      summary: Remove an expedition
+      parameters:
+        - name: tid
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the expedition to delete.
+      responses:
+        '302':
+          description: Redirects to expeditions list after deletion.
+
+  /admin/guide/{mid}/approve:
+    get:
+      summary: Approve a guide registration
+      parameters:
+        - name: mid
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the guide to approve.
+      responses:
+        '302':
+          description: Redirects to overview page.
+
+  /guide/home:
+    get:
+      summary: Guide dashboard
+      description: Shows assigned treks and reservation count for the logged-in guide.
+      responses:
+        '200':
+          description: Rendered guide dashboard HTML.
+
+  /guide/expedition/{tid}/manage:
+    post:
+      summary: Update seats and progress of an expedition
+      parameters:
+        - name: tid
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                seats:
+                  type: integer
+                is_open:
+                  type: string
+                  enum: [yes, no]
+                progress:
+                  type: string
+              required:
+                - seats
+                - is_open
+                - progress
+      responses:
+        '302':
+          description: Redirects back to guide home page.
+
+  /trekker/explore:
+    get:
+      summary: Explore open expeditions
+      description: Displays all expeditions open for registration to the logged-in trekker.
+      responses:
+        '200':
+          description: Rendered search/explore HTML.
+
+  /trekker/join/{tid}:
+    post:
+      summary: Register/Book seats on an expedition
+      parameters:
+        - name: tid
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                head_count:
+                  type: integer
+                  minimum: 1
+              required:
+                - head_count
+      responses:
+        '302':
+          description: Redirects to my trips list.

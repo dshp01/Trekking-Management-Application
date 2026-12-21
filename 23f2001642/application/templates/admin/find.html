@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>Find</h2>
+<br>
+
+<div class="panel">
+<form method="POST" class="row g-2">
+    <div class="col-md-5">
+        <input type="text" name="term" class="form-control" placeholder="Name or ID..." value="{{ term }}">
+    </div>
+    <div class="col-md-4">
+        <select name="category" class="form-select">
+            <option value="expedition" {% if category == 'expedition' %}selected{% endif %}>Expedition</option>
+            <option value="trekker" {% if category == 'trekker' %}selected{% endif %}>Trekker</option>
+            <option value="guide" {% if category == 'guide' %}selected{% endif %}>Guide</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+</div>
+
+{% if hits %}
+<div class="panel">
+<table class="table">
+    <thead><tr><th>ID</th><th>Name</th><th>Info</th></tr></thead>
+    <tbody>
+    {% for h in hits %}
+        <tr>
+            {% if category == 'expedition' %}
+                <td>{{ h.trek_id }}</td>
+                <td>{{ h.title }}</td>
+                <td>{{ h.place }} &middot; {{ h.level }} &middot; Rs {{ h.cost }}</td>
+            {% else %}
+                <td>{{ h.member_id }}</td>
+                <td>{{ h.full_name }}</td>
+                <td>{{ h.login_id }} &middot; {{ h.phone }}</td>
+            {% endif %}
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted">Nothing to show.</p>
+{% endif %}
+
+{% endblock %}

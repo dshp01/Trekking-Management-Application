@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="center-box">
+    <div class="panel">
+        <h3>Sign Up</h3>
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Login ID</label>
+                <input type="text" name="login_id" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">I am a</label>
+                <select name="member_type" class="form-select">
+                    <option value="trekker">Trekker</option>
+                    <option value="guide">Trek Guide</option>
+                </select>
+            </div>
+            <button class="btn btn-primary w-100">Sign Up</button>
+        </form>
+        <hr>
+        <p class="mb-0">Already registered? <a href="{{ url_for('auth.signin') }}">Sign in</a></p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>Explore Expeditions</h2>
+<br>
+
+<div class="row g-3">
+    {% for t in open_treks %}
+    <div class="col-md-4">
+        <div class="panel h-100">
+            <h5>{{ t.title }}</h5>
+            <p class="mb-1"><b>Place:</b> {{ t.place }}</p>
+            <p class="mb-1"><b>Level:</b> {{ t.level }}</p>
+            <p class="mb-1"><b>Days:</b> {{ t.num_days }}</p>
+            <p class="mb-1"><b>Seats left:</b> {{ t.seats }}</p>
+            <p class="mb-1"><b>Cost:</b> Rs {{ t.cost }}</p>
+            <p class="mb-1 text-muted">{{ t.from_date }} to {{ t.to_date }}</p>
+            <p class="small">{{ t.notes }}</p>
+            {% if t.seats > 0 %}
+                <a href="{{ url_for('trekker_bp.join', tid=t.trek_id) }}" class="btn btn-primary btn-sm">Join</a>
+            {% else %}
+                <button class="btn btn-secondary btn-sm" disabled>Full</button>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not open_treks %}
+<p class="text-muted">No open expeditions right now.</p>
+{% endif %}
+
+{% endblock %}

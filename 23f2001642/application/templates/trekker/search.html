@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>Search Expeditions</h2>
+<br>
+
+<div class="panel">
+<form method="POST" class="row g-2">
+    <div class="col-md-5">
+        <input type="text" name="term" class="form-control" placeholder="place or level..." value="{{ term }}">
+    </div>
+    <div class="col-md-4">
+        <select name="field" class="form-select">
+            <option value="place" {% if field == 'place' %}selected{% endif %}>By Place</option>
+            <option value="level" {% if field == 'level' %}selected{% endif %}>By Level</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+</div>
+
+<div class="row g-3">
+    {% for t in found %}
+    <div class="col-md-4">
+        <div class="panel h-100">
+            <h5>{{ t.title }}</h5>
+            <p class="mb-1"><b>Place:</b> {{ t.place }}</p>
+            <p class="mb-1"><b>Level:</b> {{ t.level }}</p>
+            <p class="mb-1"><b>Seats:</b> {{ t.seats }}</p>
+            <p class="mb-1"><b>Cost:</b> Rs {{ t.cost }}</p>
+            {% if t.seats > 0 %}
+                <a href="{{ url_for('trekker_bp.join', tid=t.trek_id) }}" class="btn btn-primary btn-sm">Join</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not found and term %}
+<p class="text-muted">No expeditions found for "{{ term }}".</p>
+{% endif %}
+
+{% endblock %}

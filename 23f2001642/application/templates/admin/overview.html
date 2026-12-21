@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>Admin Overview</h2>
+<br>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="count-card">
+            <div class="big">{{ trek_count }}</div>
+            <div>Expeditions</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="count-card">
+            <div class="big">{{ trekker_count }}</div>
+            <div>Trekkers</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="count-card">
+            <div class="big">{{ guide_count }}</div>
+            <div>Guides</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="count-card">
+            <div class="big">{{ res_count }}</div>
+            <div>Bookings</div>
+        </div>
+    </div>
+</div>
+
+<br>
+<div class="panel">
+    <h4>Guide Approval Requests</h4>
+    {% if waiting_guides %}
+    <table class="table">
+        <thead>
+            <tr><th>Name</th><th>Login ID</th><th>Phone</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+        {% for g in waiting_guides %}
+            <tr>
+                <td>{{ g.full_name }}</td>
+                <td>{{ g.login_id }}</td>
+                <td>{{ g.phone }}</td>
+                <td>
+                    <a href="{{ url_for('admin_bp.approve_guide', mid=g.member_id) }}" class="btn btn-sm btn-success">Approve</a>
+                    <a href="{{ url_for('admin_bp.decline_guide', mid=g.member_id) }}" class="btn btn-sm btn-danger">Decline</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted mb-0">No pending guide requests.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

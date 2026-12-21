@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trek Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-wrap">
+
+    {% if current_user.is_authenticated %}
+    <div class="side-panel">
+        <div class="brand">TREK PORTAL</div>
+        <div class="who">{{ current_user.full_name }}<br><small>({{ current_user.member_type }})</small></div>
+        <ul class="menu">
+            {% if current_user.member_type == 'admin' %}
+                <li><a href="{{ url_for('admin_bp.overview') }}">Overview</a></li>
+                <li><a href="{{ url_for('admin_bp.expeditions') }}">Expeditions</a></li>
+                <li><a href="{{ url_for('admin_bp.members') }}">Members</a></li>
+                <li><a href="{{ url_for('admin_bp.bookings') }}">Bookings</a></li>
+                <li><a href="{{ url_for('admin_bp.find') }}">Find</a></li>
+                <li><a href="{{ url_for('admin_bp.stats') }}">Stats</a></li>
+            {% elif current_user.member_type == 'guide' %}
+                <li><a href="{{ url_for('guide_bp.home') }}">My Expeditions</a></li>
+            {% else %}
+                <li><a href="{{ url_for('trekker_bp.explore') }}">Explore</a></li>
+                <li><a href="{{ url_for('trekker_bp.my_trips') }}">My Trips</a></li>
+                <li><a href="{{ url_for('trekker_bp.search') }}">Search</a></li>
+                <li><a href="{{ url_for('trekker_bp.past') }}">Past Treks</a></li>
+                <li><a href="{{ url_for('trekker_bp.profile') }}">My Profile</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('auth.signout') }}">Sign Out</a></li>
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="main-area">
+        {% with msgs = get_flashed_messages(with_categories=true) %}
+            {% for cat, m in msgs %}
+                <div class="alert alert-{{ cat }}">{{ m }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block body %}{% endblock %}
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

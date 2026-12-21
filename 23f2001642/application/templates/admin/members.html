@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2>Members</h2>
+<br>
+
+<div class="panel">
+    <h4>Trekkers</h4>
+    <table class="table">
+        <thead>
+            <tr><th>Name</th><th>Login ID</th><th>Phone</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+        {% for m in trekkers %}
+            <tr>
+                <td>{{ m.full_name }}</td>
+                <td>{{ m.login_id }}</td>
+                <td>{{ m.phone }}</td>
+                <td>{% if m.blocked %}<span class="text-danger">Blocked</span>{% else %}<span class="text-success">Active</span>{% endif %}</td>
+                <td>
+                    <a href="{{ url_for('admin_bp.toggle_block', mid=m.member_id) }}" class="btn btn-sm btn-warning">
+                        {% if m.blocked %}Unblock{% else %}Block{% endif %}
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="panel">
+    <h4>Guides</h4>
+    <table class="table">
+        <thead>
+            <tr><th>Name</th><th>Login ID</th><th>Phone</th><th>Approval</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+        {% for g in guides %}
+            <tr>
+                <td>{{ g.full_name }}</td>
+                <td>{{ g.login_id }}</td>
+                <td>{{ g.phone }}</td>
+                <td>{{ g.approval }}</td>
+                <td>{% if g.blocked %}<span class="text-danger">Blocked</span>{% else %}<span class="text-success">Active</span>{% endif %}</td>
+                <td>
+                    <a href="{{ url_for('admin_bp.toggle_block', mid=g.member_id) }}" class="btn btn-sm btn-warning">
+                        {% if g.blocked %}Unblock{% else %}Block{% endif %}
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

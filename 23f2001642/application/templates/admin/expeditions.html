@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Expeditions</h2>
+    <a href="{{ url_for('admin_bp.new_expedition') }}" class="btn btn-primary">+ Add Expedition</a>
+</div>
+<br>
+
+<div class="panel">
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Title</th><th>Place</th><th>Level</th><th>Days</th>
+            <th>Seats</th><th>Cost</th><th>Open?</th><th>Guide</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for t in all_treks %}
+        <tr>
+            <td>{{ t.title }}</td>
+            <td>{{ t.place }}</td>
+            <td>{{ t.level }}</td>
+            <td>{{ t.num_days }}</td>
+            <td>{{ t.seats }}</td>
+            <td>{{ t.cost }}</td>
+            <td>{{ "Yes" if t.is_open else "No" }}</td>
+            <td>
+                {% if t.guide %}{{ t.guide.full_name }}{% else %}<span class="text-muted">none</span>{% endif %}
+                <form method="POST" action="{{ url_for('admin_bp.set_guide', tid=t.trek_id) }}" class="mt-1">
+                    <select name="guide_id" class="form-select form-select-sm">
+                        <option value="">-- pick --</option>
+                        {% for g in guides %}
+                        <option value="{{ g.member_id }}" {% if t.guide_id == g.member_id %}selected{% endif %}>{{ g.full_name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn-sm btn-secondary mt-1">Set</button>
+                </form>
+            </td>
+            <td>
+                <a href="{{ url_for('admin_bp.edit_expedition', tid=t.trek_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{{ url_for('admin_bp.remove_expedition', tid=t.trek_id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this expedition?')">Delete</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

@@ -17,7 +17,7 @@ def load_member(mid):
 
 
 def build_app():
-    app = Flask(__name__)
+    app = Flask(__name__, static_folder=".", static_url_path="/static")
     app.config.from_object(Config)
 
     sql.init_app(app)

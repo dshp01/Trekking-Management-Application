@@ -7,11 +7,12 @@
 <div class="panel">
 <form method="POST" class="row g-2">
     <div class="col-md-5">
-        <input type="text" name="term" class="form-control" placeholder="place or level..." value="{{ term }}">
+        <input type="text" name="term" class="form-control" placeholder="title, place, or level..." value="{{ term }}">
     </div>
     <div class="col-md-4">
         <select name="field" class="form-select">
             <option value="place" {% if field == 'place' %}selected{% endif %}>By Place</option>
+            <option value="title" {% if field == 'title' %}selected{% endif %}>By Title</option>
             <option value="level" {% if field == 'level' %}selected{% endif %}>By Level</option>
         </select>
     </div>

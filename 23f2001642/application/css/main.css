@@ -4,8 +4,11 @@
 
 body {
     margin: 0;
-    background: #eef1f6;
-    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f0f2f8;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #1f2937;
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 .app-wrap {
@@ -13,29 +16,39 @@ body {
     min-height: 100vh;
 }
 
-/* left sidebar */
+/* Left sidebar */
 .side-panel {
-    width: 230px;
-    background: #2b2d6b;
+    width: 240px;
+    background: linear-gradient(180deg, #2b2d6b 0%, #1e2052 100%);
     color: #fff;
-    padding: 20px 0;
+    padding: 24px 0;
     flex-shrink: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
 }
 
 .brand {
-    font-weight: bold;
+    font-weight: 700;
     font-size: 20px;
     letter-spacing: 2px;
     text-align: center;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #44468a;
+    padding: 0 16px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .who {
     text-align: center;
-    padding: 15px 10px;
+    padding: 16px 14px;
     font-size: 14px;
-    color: #cfd0f0;
+    font-weight: 600;
+    color: #e2e4f8;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 8px;
+}
+
+.who small {
+    font-weight: 400;
+    color: #b5b8e6;
+    text-transform: capitalize;
 }
 
 .menu {
@@ -46,45 +59,158 @@ body {
 
 .menu li a {
     display: block;
-    padding: 12px 25px;
+    padding: 11px 24px;
     color: #dcdcf5;
     text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+    border-left: 4px solid transparent;
 }
 
-.menu li a:hover {
-    background: #3a3c85;
+.menu li a:hover,
+.menu li a.active {
+    background: rgba(255, 255, 255, 0.12);
     color: #fff;
+    border-left: 4px solid #8b90f7;
 }
 
-/* main content on the right */
+/* Main content area */
 .main-area {
     flex-grow: 1;
-    padding: 30px 40px;
+    padding: 32px 36px;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
+.main-area h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e2052;
+    margin-bottom: 16px;
+}
+
+.main-area h5 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1e2052;
+}
+
+/* Cards & Panels */
 .panel {
     background: #fff;
-    border-radius: 6px;
-    padding: 20px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 22px 24px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.05);
     margin-bottom: 20px;
 }
 
 .count-card {
     background: #fff;
     border-left: 5px solid #2b2d6b;
-    border-radius: 6px;
-    padding: 18px;
+    border-radius: 10px;
+    padding: 20px 18px;
     text-align: center;
+    border-top: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.05);
+    height: 100%;
 }
 
 .count-card .big {
     font-size: 34px;
-    font-weight: bold;
+    font-weight: 700;
     color: #2b2d6b;
+    line-height: 1.2;
+    margin-bottom: 4px;
 }
 
 .center-box {
-    max-width: 430px;
-    margin: 60px auto;
+    max-width: 440px;
+    margin: 64px auto;
+}
+
+/* Tables */
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f8f9fc;
+    color: #374151;
+    font-weight: 600;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 2px solid #e5e7eb;
+    padding: 12px 14px;
+}
+
+.table tbody td {
+    padding: 12px 14px;
+    font-size: 14px;
+    color: #1f2937;
+}
+
+/* Buttons & Forms */
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #2b2d6b;
+    border-color: #2b2d6b;
+}
+
+.btn-primary:hover {
+    background-color: #1e2052;
+    border-color: #1e2052;
+}
+
+.form-control,
+.form-select {
+    border-radius: 6px;
+    border-color: #d1d5db;
+    padding: 9px 12px;
+    font-size: 14.5px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2b2d6b;
+    box-shadow: 0 0 0 0.2rem rgba(43, 45, 107, 0.15);
+}
+
+/* Responsive mobile layout */
+@media (max-width: 768px) {
+    .app-wrap {
+        flex-direction: column;
+    }
+    .side-panel {
+        width: 100%;
+        padding: 12px 0;
+    }
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        padding: 0 8px;
+    }
+    .menu li a {
+        padding: 8px 12px;
+        border-left: none;
+        border-radius: 6px;
+    }
+    .menu li a:hover,
+    .menu li a.active {
+        border-left: none;
+    }
+    .main-area {
+        padding: 20px 16px;
+    }
 }

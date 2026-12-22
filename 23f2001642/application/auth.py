@@ -28,8 +28,8 @@ def start():
 @auth_bp.route("/signin", methods=["GET", "POST"])
 def signin():
     if request.method == "POST":
-        lid = request.form.get("login_id")
-        pw = request.form.get("password")
+        lid = (request.form.get("login_id") or "").strip()
+        pw = request.form.get("password") or ""
         person = Member.query.filter_by(login_id=lid).first()
 
         if person is None or not check_password_hash(person.pass_hash, pw):
@@ -54,11 +54,18 @@ def signin():
 @auth_bp.route("/signup", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
-        lid = request.form.get("login_id")
-        pw = request.form.get("password")
-        fname = request.form.get("full_name")
-        ph = request.form.get("phone")
+        lid = (request.form.get("login_id") or "").strip()
+        pw = request.form.get("password") or ""
+        fname = (request.form.get("full_name") or "").strip()
+        ph = (request.form.get("phone") or "").strip()
         mtype = request.form.get("member_type")
+
+        if not lid or not pw or not fname:
+            flash("Login ID, password, and full name are required.", "danger")
+            return redirect(url_for("auth.signup"))
+
+        if mtype not in ("trekker", "guide"):
+            mtype = "trekker"
 
         # do not allow duplicate login id
         if Member.query.filter_by(login_id=lid).first():

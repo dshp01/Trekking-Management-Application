@@ -26,9 +26,18 @@ def join(tid):
         except (TypeError, ValueError):
             count = 1
 
-        if not trek.is_open:
+        if not trek.is_open or trek.progress == "completed":
             flash("This expedition is closed for joining.", "danger")
             return redirect(url_for("trekker_bp.explore"))
+
+        existing = Reservation.query.filter(
+            Reservation.member_id == current_user.member_id,
+            Reservation.trek_id == tid,
+            Reservation.state.in_(["waiting", "confirmed"])
+        ).first()
+        if existing:
+            flash("You already have an active reservation for this expedition.", "warning")
+            return redirect(url_for("trekker_bp.my_trips"))
 
         if count < 1:
             flash("Head count must be at least 1.", "danger")
@@ -72,6 +81,9 @@ def drop(rid):
     if r.state == "done":
         flash("You cannot drop a finished trek.", "warning")
         return redirect(url_for("trekker_bp.my_trips"))
+    if r.state == "dropped":
+        flash("This reservation is already dropped.", "info")
+        return redirect(url_for("trekker_bp.my_trips"))
 
     # put the seats back
     trek = Expedition.query.get(r.trek_id)
@@ -89,13 +101,16 @@ def search():
     term = ""
     field = "place"
     if request.method == "POST":
-        term = request.form.get("term", "")
+        term = (request.form.get("term") or "").strip()
         field = request.form.get("field")
         if field == "place":
-            found = Expedition.query.filter(Expedition.place.contains(term),
+            found = Expedition.query.filter(Expedition.place.ilike(f"%{term}%"),
+                                            Expedition.is_open == True).all()
+        elif field == "title":
+            found = Expedition.query.filter(Expedition.title.ilike(f"%{term}%"),
                                             Expedition.is_open == True).all()
         else:
-            found = Expedition.query.filter(Expedition.level.contains(term),
+            found = Expedition.query.filter(Expedition.level.ilike(f"%{term}%"),
                                             Expedition.is_open == True).all()
     return render_template("trekker/search.html", found=found, term=term, field=field)
 
@@ -112,8 +127,12 @@ def past():
 @only_for("trekker")
 def profile():
     if request.method == "POST":
-        current_user.full_name = request.form.get("full_name")
-        current_user.phone = request.form.get("phone")
+        fname = (request.form.get("full_name") or "").strip()
+        if not fname:
+            flash("Full name cannot be empty.", "danger")
+            return redirect(url_for("trekker_bp.profile"))
+        current_user.full_name = fname
+        current_user.phone = (request.form.get("phone") or "").strip()
         sql.session.commit()
         flash("Profile updated.", "success")
         return redirect(url_for("trekker_bp.profile"))

@@ -37,13 +37,25 @@ def expeditions():
 def new_expedition():
     if request.method == "POST":
         f = request.form
+        try:
+            num_days = int(f.get("num_days"))
+            seats = int(f.get("seats"))
+            cost = float(f.get("cost"))
+        except (TypeError, ValueError):
+            flash("Days, seats, and cost must be valid numbers.", "danger")
+            return redirect(url_for("admin_bp.new_expedition"))
+
+        if num_days < 1 or seats < 0 or cost < 0:
+            flash("Days must be at least 1, and seats/cost cannot be negative.", "danger")
+            return redirect(url_for("admin_bp.new_expedition"))
+
         trek = Expedition(
-            title=f.get("title"),
-            place=f.get("place"),
+            title=(f.get("title") or "").strip(),
+            place=(f.get("place") or "").strip(),
             level=f.get("level"),
-            num_days=f.get("num_days"),
-            seats=f.get("seats"),
-            cost=f.get("cost"),
+            num_days=num_days,
+            seats=seats,
+            cost=cost,
             from_date=f.get("from_date"),
             to_date=f.get("to_date"),
             notes=f.get("notes"),
@@ -62,12 +74,24 @@ def edit_expedition(tid):
     trek = Expedition.query.get_or_404(tid)
     if request.method == "POST":
         f = request.form
-        trek.title = f.get("title")
-        trek.place = f.get("place")
+        try:
+            num_days = int(f.get("num_days"))
+            seats = int(f.get("seats"))
+            cost = float(f.get("cost"))
+        except (TypeError, ValueError):
+            flash("Days, seats, and cost must be valid numbers.", "danger")
+            return redirect(url_for("admin_bp.edit_expedition", tid=tid))
+
+        if num_days < 1 or seats < 0 or cost < 0:
+            flash("Days must be at least 1, and seats/cost cannot be negative.", "danger")
+            return redirect(url_for("admin_bp.edit_expedition", tid=tid))
+
+        trek.title = (f.get("title") or "").strip()
+        trek.place = (f.get("place") or "").strip()
         trek.level = f.get("level")
-        trek.num_days = f.get("num_days")
-        trek.seats = f.get("seats")
-        trek.cost = f.get("cost")
+        trek.num_days = num_days
+        trek.seats = seats
+        trek.cost = cost
         trek.from_date = f.get("from_date")
         trek.to_date = f.get("to_date")
         trek.notes = f.get("notes")
@@ -137,6 +161,9 @@ def members():
 @only_for("admin")
 def toggle_block(mid):
     m = Member.query.get_or_404(mid)
+    if m.member_type == "admin":
+        flash("Cannot block an admin account.", "danger")
+        return redirect(url_for("admin_bp.members"))
     m.blocked = not m.blocked
     sql.session.commit()
     flash("Member block status changed.", "warning")

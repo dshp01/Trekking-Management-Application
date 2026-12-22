@@ -17,20 +17,21 @@
         <div class="who">{{ current_user.full_name }}<br><small>({{ current_user.member_type }})</small></div>
         <ul class="menu">
             {% if current_user.member_type == 'admin' %}
-                <li><a href="{{ url_for('admin_bp.overview') }}">Overview</a></li>
-                <li><a href="{{ url_for('admin_bp.expeditions') }}">Expeditions</a></li>
-                <li><a href="{{ url_for('admin_bp.members') }}">Members</a></li>
-                <li><a href="{{ url_for('admin_bp.bookings') }}">Bookings</a></li>
-                <li><a href="{{ url_for('admin_bp.find') }}">Find</a></li>
-                <li><a href="{{ url_for('admin_bp.stats') }}">Stats</a></li>
+                <li><a class="{% if request.endpoint == 'admin_bp.overview' %}active{% endif %}" href="{{ url_for('admin_bp.overview') }}">Overview</a></li>
+                <li><a class="{% if request.endpoint in ['admin_bp.expeditions', 'admin_bp.new_expedition', 'admin_bp.edit_expedition'] %}active{% endif %}" href="{{ url_for('admin_bp.expeditions') }}">Expeditions</a></li>
+                <li><a class="{% if request.endpoint == 'admin_bp.members' %}active{% endif %}" href="{{ url_for('admin_bp.members') }}">Members</a></li>
+                <li><a class="{% if request.endpoint == 'admin_bp.bookings' %}active{% endif %}" href="{{ url_for('admin_bp.bookings') }}">Bookings</a></li>
+                <li><a class="{% if request.endpoint == 'admin_bp.find' %}active{% endif %}" href="{{ url_for('admin_bp.find') }}">Find</a></li>
+                <li><a class="{% if request.endpoint == 'admin_bp.stats' %}active{% endif %}" href="{{ url_for('admin_bp.stats') }}">Stats</a></li>
             {% elif current_user.member_type == 'guide' %}
-                <li><a href="{{ url_for('guide_bp.home') }}">My Expeditions</a></li>
+                <li><a class="{% if request.endpoint in ['guide_bp.home', 'guide_bp.manage', 'guide_bp.reservations'] %}active{% endif %}" href="{{ url_for('guide_bp.home') }}">My Expeditions</a></li>
+                <li><a class="{% if request.endpoint == 'guide_bp.profile' %}active{% endif %}" href="{{ url_for('guide_bp.profile') }}">My Profile</a></li>
             {% else %}
-                <li><a href="{{ url_for('trekker_bp.explore') }}">Explore</a></li>
-                <li><a href="{{ url_for('trekker_bp.my_trips') }}">My Trips</a></li>
-                <li><a href="{{ url_for('trekker_bp.search') }}">Search</a></li>
-                <li><a href="{{ url_for('trekker_bp.past') }}">Past Treks</a></li>
-                <li><a href="{{ url_for('trekker_bp.profile') }}">My Profile</a></li>
+                <li><a class="{% if request.endpoint in ['trekker_bp.explore', 'trekker_bp.join'] %}active{% endif %}" href="{{ url_for('trekker_bp.explore') }}">Explore</a></li>
+                <li><a class="{% if request.endpoint == 'trekker_bp.my_trips' %}active{% endif %}" href="{{ url_for('trekker_bp.my_trips') }}">My Trips</a></li>
+                <li><a class="{% if request.endpoint == 'trekker_bp.search' %}active{% endif %}" href="{{ url_for('trekker_bp.search') }}">Search</a></li>
+                <li><a class="{% if request.endpoint == 'trekker_bp.past' %}active{% endif %}" href="{{ url_for('trekker_bp.past') }}">Past Treks</a></li>
+                <li><a class="{% if request.endpoint == 'trekker_bp.profile' %}active{% endif %}" href="{{ url_for('trekker_bp.profile') }}">My Profile</a></li>
             {% endif %}
             <li><a href="{{ url_for('auth.signout') }}">Sign Out</a></li>
         </ul>
@@ -40,7 +41,10 @@
     <div class="main-area">
         {% with msgs = get_flashed_messages(with_categories=true) %}
             {% for cat, m in msgs %}
-                <div class="alert alert-{{ cat }}">{{ m }}</div>
+                <div class="alert alert-{{ cat }} alert-dismissible fade show" role="alert">
+                    {{ m }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
             {% endfor %}
         {% endwith %}
 
